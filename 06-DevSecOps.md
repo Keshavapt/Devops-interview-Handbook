@@ -1,6 +1,8 @@
-# 06-DevSecOps.md
-
 # DevSecOps Interview Handbook
+
+> **Target Audience:** 5+ Years Experience
+> **Role:** Senior DevOps / Platform Engineer
+> **Interview Weightage:** ⭐⭐⭐⭐⭐
 
 ---
 
@@ -609,7 +611,7 @@ Deploy
 
 ---
 
-# InvestorAI Focus Areas
+# High-Priority Interview Focus Areas
 
 Most likely discussion areas:
 
