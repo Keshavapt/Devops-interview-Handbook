@@ -23,6 +23,9 @@
 | 11   | [11-Production-Scenarios.md](11-Production-Scenarios.md)         | Production Troubleshooting & RCA           |
 | 12   | [12-System-Design.md](12-System-Design.md)                       | Cloud-Native AI Platform Design Discussion |
 | 13   | [13-HR-Behavioral.md](13-HR-Behavioral.md)                       | Behavioral Interview Questions             |
+| 14   | [14-GO.md](14-GO.md)                                             | Go Programming Language                    |
+| 15   | [15-Ansible.md](15-Ansible.md)                                   | Ansible Automation Toolkit                 |
+| 16   | [16-Helm.md](16-Helm.md)                                           | Kubernetes Package Manager                |
 | Labs | [practice-labs/](practice-labs/)                                 | Coding Drills & Interview Workbook         |
 
 ---

@@ -20,10 +20,6 @@
 - [10. EBS vs EFS vs S3](#10-ebs-vs-efs-vs-s3)
 - [11. Production Scenarios](#11-production-scenarios)
 - [12. Interview Questions & Answers](#12-interview-questions--answers)
-- [13. Oracle DevOps Experience Positioning](#13-oracle-devops-experience-positioning)
-- [14. 5-Minute Quick Revision Table](#14-5-minute-quick-revision-table)
-
----
 
 ## 1. AWS Global Infrastructure
 
@@ -42,6 +38,11 @@
 | Example: ap-south-1 | Example: ap-south-1a, ap-south-1b, ap-south-1c |
 
 ---
+- [13. Oracle DevOps Experience Positioning](#13-oracle-devops-experience-positioning)
+- [14. 5-Minute Quick Revision Table](#14-5-minute-quick-revision-table)
+
+---
+
 
 ## 2. Request Flow to Application
 
@@ -69,19 +70,6 @@ User -> Route53 (DNS) -> CloudFront (CDN) -> WAF -> ALB -> Target Group -> EC2/E
               +-----------+           +-----------+           +-----------+
                           |                   |                   |
                           v                   v                   v
-              +-----------+           +-----------+           +-----------+
-              |  Private  |           |  Private  |           |  Private  |
-              | Subnet: App|          | Subnet: App|          | Subnet: App|
-                          v                   v                   v
-              +-----------+           +-----------+           +-----------+
-              |  Private  |           |  Private  |           |  Private  |
-              | Subnet: DB |          | Subnet: DB |          | Subnet: DB |
-              +-----------+           +-----------+           +-----------+
-
-Multi-AZ deployment: ALB in public subnets, App in private subnets, DB in isolated private subnets.
-```
-
----
 
 ## 3. VPC & Networking
 
@@ -110,17 +98,6 @@ Multi-AZ deployment: ALB in public subnets, App in private subnets, DB in isolat
 | Security Group | NACL |
 | -------------- | ---- |
 | Instance-level | Subnet-level |
-| Stateful | Stateless |
-| Allow rules only | Allow and Deny rules |
-| Default deny inbound | Configurable |
-
-### NAT Gateway vs Internet Gateway
-
-**Internet Gateway:** Bidirectional - allows both inbound and outbound internet access for public subnets.
-
-**NAT Gateway:** Outbound only - private subnet instances can access the internet for updates/patches but cannot be accessed from the internet.
-
----
 
 ## 4. EC2 (Compute)
 
@@ -149,6 +126,10 @@ EC2 provides virtual servers in AWS Cloud with scalable compute capacity.
 | I | Storage-optimized | i3.large, i3.xlarge |
 
 ---
+| Stateful | Stateless |
+| Allow rules only | Allow and Deny rules |
+| Default deny inbound | Configurable |
+
 
 ## 5. IAM (Identity & Access Management)
 
@@ -172,10 +153,15 @@ IAM controls **who can access what** through authentication and authorization.
 ### Least Privilege Principle
 
 Always grant only the minimum permissions required. Never attach `AdministratorAccess` unless absolutely necessary. Use IAM Roles instead of access keys for EC2 instances needing AWS access.
+```
+### NAT Gateway vs Internet Gateway
+
+**Internet Gateway:** Bidirectional - allows both inbound and outbound internet access for public subnets.
+
+**NAT Gateway:** Outbound only - private subnet instances can access the internet for updates/patches but cannot be accessed from the internet.
 
 ---
-                          |                   |                   |
----
+              +-----------+           +-----------+           +-----------+
 
 ## 6. S3 (Storage)
 
@@ -190,8 +176,17 @@ S3 is object storage for unstructured data with unlimited scalability.
 | Access Control | Bucket policies, IAM policies, ACLs |
 
 **Use cases:** Static website hosting, backup, logs, data lakes, media storage.
+```
+              |  Private  |           |  Private  |           |  Private  |
+              | Subnet: App|          | Subnet: App|          | Subnet: App|
+                          v                   v                   v
+              +-----------+           +-----------+           +-----------+
+              |  Private  |           |  Private  |           |  Private  |
+              | Subnet: DB |          | Subnet: DB |          | Subnet: DB |
+              +-----------+           +-----------+           +-----------+
 
----
+Multi-AZ deployment: ALB in public subnets, App in private subnets, DB in isolated private subnets.
+```
 
 ## 7. Load Balancers
 
@@ -202,8 +197,7 @@ S3 is object storage for unstructured data with unlimited scalability.
 | SSL Termination | Yes | Pass-through supported |
 | Best For | Web applications | TCP-based, high-performance workloads |
 | Target Type | IP, instance, Lambda | IP, instance |
-
----
+```
 
 ## 8. Auto Scaling
 
@@ -238,8 +232,7 @@ High CPU -> CloudWatch Alarm -> Auto Scaling Group -> Launch New EC2 -> Traffic 
 - **Step Scaling:** Add/remove instances in steps based on alarm breach
 - **Simple Scaling:** Add/remove fixed number of instances
 - **Scheduled Scaling:** Scale based on predictable patterns
-
----
+```
 
 ## 9. RDS, CloudWatch, Route53
 
@@ -274,10 +267,6 @@ DNS service routing domains to AWS resources (ALB, CloudFront, EC2).
 | Simple | Single resource, no health check |
 | Weighted | Route based on assigned weights |
 | Latency-based | Route to lowest latency region |
-| Geolocation | Route based on user location |
-| Failover | Route to secondary on failure |
-
----
 
 ## 10. EBS vs EFS vs S3
 
@@ -289,23 +278,10 @@ DNS service routing domains to AWS resources (ALB, CloudFront, EC2).
 | AZ Scope | Single Availability Zone | Multi-AZ | Region-wide |
 | Use Case | OS, databases | Shared application data | Static files, backups |
 | Access Method | Mounted as disk | Mounted via NFS v4 | Accessed via API |
-
-**Use EBS** for operating systems and databases requiring high-performance block storage attached to a single EC2 instance.
-
-**Use EFS** for shared application data accessed by multiple EC2 instances across AZs.
-
-**Use S3** for object storage - static files, backups, data lakes, media content.
-
----
-                          v                   v                   v
-              +-----------+           +-----------+           +-----------+
-              |  Private  |           |  Private  |           |  Private  |
-              | Subnet: DB |          | Subnet: DB |          | Subnet: DB |
-              +-----------+           +-----------+           +-----------+
-
-Multi-AZ deployment: ALB in public subnets, App in private subnets, DB in isolated private subnets.
 ```
----
+| Geolocation | Route based on user location |
+| Failover | Route to secondary on failure |
+```
 
 ## 11. Production Scenarios
 
@@ -323,8 +299,8 @@ Multi-AZ deployment: ALB in public subnets, App in private subnets, DB in isolat
 1. Check Security Group rules (inbound/outbound)
 2. Check NACL rules (subnet-level)
 3. Check route tables (IGW/NAT Gateway routes)
-4. Check instance status (system status, instance status)
-5. Check OS logs and application logs
+3. Check instance status (system status, instance status)
+4. Check OS logs and application logs
 
 ### S3 AccessDenied Playbook
 
@@ -332,9 +308,6 @@ Multi-AZ deployment: ALB in public subnets, App in private subnets, DB in isolat
 2. Check S3 bucket policy
 3. Check IAM permissions boundaries
 4. Check SCP (Service Control Policies)
-5. Check encryption settings (KMS key access)
-
----
 
 ## 12. Interview Questions & Answers
 
@@ -368,17 +341,17 @@ Multi-AZ deployment: ALB in public subnets, App in private subnets, DB in isolat
 
 ### Q8. How do you troubleshoot high CPU on EC2?
 
-**Answer:** Check with `top` or CloudWatch metrics to identify the process. Review application logs for runaway processes or traffic spikes. Analyze traffic patterns. Consider scaling up (larger instance) or scaling out (more instances via ASG).
-
----
-
 ## 13. Oracle DevOps Experience Positioning
 
-**Interview Answer:**
+Interview Answer:
 
 At Oracle, we primarily worked with IAM, EC2, VPC, Security Groups, ALB, Auto Scaling, S3, ECR, CloudWatch, Route53, and EKS. Infrastructure was provisioned using Terraform, while deployments were handled through GitLab CI/CD. We designed multi-AZ architectures for high availability, used private subnets for databases, IAM roles for service access (no access keys), and Auto Scaling groups for cost optimization and self-healing.
+```
 
----
+**Answer:** Check with `top` or CloudWatch metrics to identify the process. Review application logs for runaway processes or traffic spikes. Analyze traffic patterns. Consider scaling up (larger instance) or scaling out (more instances via ASG).
+```
+5. Check encryption settings (KMS key access)
+```
 
 ## 14. 5-Minute Quick Revision Table
 
@@ -403,3 +376,4 @@ At Oracle, we primarily worked with IAM, EC2, VPC, Security Groups, ALB, Auto Sc
 | S3 | Object storage for static files |
 | IAM | Identity and access management |
 | Multi-AZ | High availability across availability zones |
+```

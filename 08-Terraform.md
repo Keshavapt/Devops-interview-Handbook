@@ -20,6 +20,16 @@
 - [10. Modules](#10-modules)
 - [11. Variables & Outputs](#11-variables--outputs)
 - [12. Multi-Environment Directory Structure](#12-multi-environment-directory-structure)
+
+## 1. What is Terraform?
+
+Terraform is an Infrastructure as Code (IaC) tool that allows infrastructure to be defined, versioned, and managed using configuration files rather than manually creating resources through cloud consoles.
+
+Interview Answer:
+
+Terraform enables infrastructure to be treated like application code. Instead of manually creating VPCs, EC2 instances, databases, and Kubernetes clusters, we define them in code and Terraform automatically provisions and manages them.
+
+---
 - [13. Terraform in CI/CD](#13-terraform-in-cicd)
 - [14. terraform import, Drift & Provisioners](#14-terraform-import-drift--provisioners)
 - [15. Common Interview Scenarios](#15-common-interview-scenarios)
@@ -29,17 +39,8 @@
 
 ---
 
-# What is Terraform?
 
-Terraform is an Infrastructure as Code (IaC) tool that allows infrastructure to be defined, versioned, and managed using configuration files rather than manually creating resources through cloud consoles.
-
-Interview Answer:
-
-Terraform enables infrastructure to be treated like application code. Instead of manually creating VPCs, EC2 instances, databases, and Kubernetes clusters, we define them in code and Terraform automatically provisions and manages them.
-
----
-
-# Why Terraform?
+## 2. Why Terraform?
 
 Traditional Infrastructure:
 
@@ -53,28 +54,8 @@ Create Load Balancer
 
 Problems:
 
-- Manual effort
-- Human errors
-- No version control
-- Difficult rollback
 
----
-
-Terraform Approach:
-
-``` 
-terraform apply
-```
-
-Infrastructure is created automatically.
-
-Interview Answer:
-
-Terraform provides consistency, repeatability, automation, version control, and easier disaster recovery compared to manual infrastructure provisioning.
-
----
-
-# Infrastructure as Code (IaC)
+## 3. Infrastructure as Code (IaC)
 
 Infrastructure as Code means infrastructure is managed through code files stored in version control systems.
 
@@ -83,8 +64,12 @@ Interview Answer:
 Just like developers manage application code in Git repositories, DevOps teams manage infrastructure definitions using Terraform configuration files.
 
 ---
+- Manual effort
+- Human errors
+- No version control
+- Difficult rollback
 
-# Terraform Architecture
+## 4. Terraform Architecture
 
 ``` 
 Terraform Code
@@ -96,19 +81,7 @@ Cloud APIs
 Infrastructure
 ```
 
-Example:
-
-``` 
-Terraform
-      ↓
-AWS Provider
-      ↓
-AWS Resources
-```
-
----
-
-# Provider
+## 5. Provider
 
 Providers allow Terraform to communicate with external platforms.
 
@@ -127,17 +100,8 @@ Example:
 
 ```hcl 
 provider "aws" {
- region = "us-east-1"
-}
-```
 
-Interview Answer:
-
-Providers act as translators between Terraform and the target platform APIs.
-
----
-
-# Terraform Workflow
+## 6. Terraform Workflow
 
 One of the most common interview questions.
 
@@ -147,10 +111,9 @@ terraform plan
 terraform apply
 terraform destroy
 ```
+ region = "us-east-1"
 
----
-
-# terraform init
+## terraform init
 
 Purpose:
 
@@ -167,8 +130,10 @@ Interview Answer:
 terraform init is usually the first command executed in a new Terraform project and prepares the environment for future operations.
 
 ---
+}
+```
 
-# terraform plan
+## terraform plan
 
 Purpose:
 
@@ -187,13 +152,8 @@ Output:
 + Create Security Group
 ```
 
-Interview Answer:
 
-terraform plan allows teams to review infrastructure changes before applying them.
-
----
-
-# terraform apply
+## terraform apply
 
 Purpose:
 
@@ -210,8 +170,10 @@ Interview Answer:
 terraform apply compares desired state with actual state and performs the required changes to achieve the desired configuration.
 
 ---
+Interview Answer:
 
-# terraform destroy
+
+## terraform destroy
 
 Purpose:
 
@@ -228,18 +190,36 @@ Interview Answer:
 terraform destroy removes all resources managed by Terraform within the current state.
 
 ---
+terraform plan allows teams to review infrastructure changes before applying them.
 
-# What Happens During terraform apply?
+
+## What Happens During terraform apply?
 
 This is a favorite interview question.
 
 Interview Answer:
 
 Terraform first reads configuration files, loads providers, retrieves the current infrastructure state, compares actual resources with desired resources, generates an execution plan, and then performs the required create, update, or delete operations through cloud provider APIs.
+```
+---
+
+Interview Answer:
+
+Providers act as translators between Terraform and the target platform APIs.
 
 ---
 
-# State File
+Example:
+
+``` 
+Terraform
+      ↓
+AWS Provider
+      ↓
+AWS Resources
+```
+
+## State File
 
 One of the most important Terraform concepts.
 
@@ -259,7 +239,9 @@ Terraform uses the state file to track infrastructure resources and understand w
 
 ---
 
-# Why Is State Important?
+---
+
+## Why Is State Important?
 
 Example:
 
@@ -274,7 +256,14 @@ All stored in state.
 
 ---
 
-# Local State
+Terraform Approach:
+
+``` 
+terraform apply
+```
+
+
+## Local State
 
 Default Behavior:
 
@@ -290,10 +279,13 @@ Problems:
 - Risk of corruption
 - No locking
 - No backup
+```
+Infrastructure is created automatically.
 
----
+Interview Answer:
 
-# Remote Backend
+
+## Remote Backend
 
 Stores state centrally.
 
@@ -308,10 +300,11 @@ Azure Storage
 Interview Answer:
 
 Production environments should use remote backends because multiple engineers and CI/CD systems may interact with the same infrastructure.
+```
+Terraform provides consistency, repeatability, automation, version control, and easier disaster recovery compared to manual infrastructure provisioning.
+```
 
----
-
-# State Locking
+## State Locking
 
 Problem:
 
@@ -335,21 +328,7 @@ Solution:
 
 State Locking.
 
-AWS Example:
-
-``` 
-S3
- +
-DynamoDB
-```
-
-Interview Answer:
-
-State locking prevents concurrent infrastructure modifications and protects state consistency.
-
----
-
-# Modules
+## Modules
 
 Modules are reusable Terraform components.
 
@@ -370,22 +349,8 @@ Create one module and reuse it.
 Module Structure:
 
 ``` 
-modules/
-└── ec2
-    ├── main.tf
-    ├── variables.tf
-    └── outputs.tf
-```
 
----
-
-Interview Answer:
-
-Modules improve reusability, standardization, maintainability, and reduce code duplication.
-
----
-
-# Root Module vs Child Module
+## Root Module vs Child Module
 
 Root Module:
 
@@ -396,16 +361,8 @@ Main Project
 Child Module:
 
 ``` 
-Reusable Component
-```
 
-Interview Answer:
-
-The root module orchestrates infrastructure while child modules encapsulate reusable logic.
-
----
-
-# variables.tf
+## variables.tf
 
 Purpose:
 
@@ -422,10 +379,10 @@ variable "instance_type" {
 Interview Answer:
 
 Variables make Terraform code reusable across multiple environments.
+```
+Reusable Component
 
----
-
-# outputs.tf
+## outputs.tf
 
 Purpose:
 
@@ -443,9 +400,7 @@ Interview Answer:
 
 Outputs allow resources created by Terraform to be consumed by users, pipelines, or other modules.
 
----
-
-# main.tf
+## main.tf
 
 Purpose:
 
@@ -454,10 +409,16 @@ Contains actual infrastructure definitions.
 Interview Answer:
 
 main.tf is usually the primary file where resources, modules, and infrastructure logic are defined.
+```
+```
+```
 
----
+Interview Answer:
 
-# Terraform Data Sources
+The root module orchestrates infrastructure while child modules encapsulate reusable logic.
+```
+
+## Terraform Data Sources
 
 Purpose:
 
@@ -473,11 +434,7 @@ data "aws_vpc" "default" {
 
 Interview Answer:
 
-Data sources allow Terraform to reference resources it did not create.
-
----
-
-# Resource Block
+## Resource Block
 
 Creates infrastructure.
 
@@ -491,10 +448,9 @@ resource "aws_instance" "web" {
 Interview Answer:
 
 Resource blocks define the actual infrastructure components Terraform manages.
+```
 
----
-
-# count
+## count
 
 Creates multiple similar resources.
 
@@ -512,9 +468,7 @@ EC2-2
 EC2-3
 ```
 
----
-
-# for_each
+## for_each
 
 Creates resources from collections.
 
@@ -530,18 +484,21 @@ for_each = {
 Interview Answer:
 
 for_each provides more flexibility than count because resources are created using meaningful keys.
+```
+```
 
----
 
-# count vs for_each
+## count vs for_each
 
 Interview Answer:
 
 count works well for identical resources, while for_each is preferred when resources require unique configurations.
+```
+Data sources allow Terraform to reference resources it did not create.
+```
+modules/
 
----
-
-# Terraform Lifecycle
+## Terraform Lifecycle
 
 Terraform compares:
 
@@ -552,10 +509,16 @@ Actual State
 ```
 
 and performs reconciliation.
+```
+└── ec2
+    ├── main.tf
+    ├── variables.tf
+    └── outputs.tf
+```
 
----
+Interview Answer:
 
-# Lifecycle Block
+## Lifecycle Block
 
 Example:
 
@@ -569,9 +532,7 @@ Interview Answer:
 
 Lifecycle settings help control how Terraform manages resources and protect critical infrastructure from accidental changes.
 
----
-
-# Environment Management
+## Environment Management
 
 Typical Structure:
 
@@ -590,13 +551,8 @@ environments/
 └── prod
 ```
 
-Interview Answer:
 
-Each environment should maintain separate state files and variable configurations to prevent accidental cross-environment changes.
-
----
-
-# Terraform in CI/CD
+## Terraform in CI/CD
 
 Typical Flow:
 
@@ -616,13 +572,7 @@ Approval
 terraform apply
 ```
 
-Interview Answer:
-
-Terraform pipelines generally separate planning from applying changes and often require approval before production modifications.
-
----
-
-# Common Terraform Commands
+## Common Terraform Commands
 
 ```bash 
 terraform init
@@ -634,10 +584,15 @@ terraform destroy
 terraform output
 terraform state list
 ```
+```
 
----
+Interview Answer:
 
-# terraform import
+Terraform pipelines generally separate planning from applying changes and often require approval before production modifications.
+```
+Interview Answer:
+
+## terraform import
 
 Import existing infrastructure into Terraform management.
 
@@ -651,20 +606,37 @@ terraform import aws_instance.web i-0123456789abcdef0
 2. Run `terraform import`
 3. Verify using `terraform plan`
 4. Update the configuration if needed to match the imported resource
+```
 
----
+Each environment should maintain separate state files and variable configurations to prevent accidental cross-environment changes.
+```
+```
 
-# Configuration Drift
+Modules improve reusability, standardization, maintainability, and reduce code duplication.
+
+## Configuration Drift
 
 Drift occurs when real-world infrastructure differs from Terraform state (manual console changes, out-of-band updates).
 
 **Detection:** `terraform plan` shows differences between config/state and real infrastructure.
 
 **Remediation:** Update Terraform config to match reality, or run `terraform apply` to bring real infrastructure back in line with config.
+```
+```
 
----
+AWS Example:
 
-# Provisioners vs Ansible
+``` 
+S3
+ +
+DynamoDB
+```
+
+Interview Answer:
+
+State locking prevents concurrent infrastructure modifications and protects state consistency.
+
+## Provisioners vs Ansible
 
 | Terraform Provisioners | Ansible |
 | ---------------------- | ------- |
@@ -673,11 +645,11 @@ Drift occurs when real-world infrastructure differs from Terraform state (manual
 | Use when no better option exists | Preferred for config management |
 | `file`, `remote-exec`, `local-exec` | Playbooks, roles, modules |
 
-**Best practice:** Avoid provisioners when possible. Use Terraform for provisioning, Ansible for configuration management.
+Best practice: Avoid provisioners when possible. Use Terraform for provisioning, Ansible for configuration management.
+```
+```
 
----
-
-# Common Interview Scenarios
+## Common Interview Scenarios
 
 ## Terraform Apply Failed
 
@@ -701,6 +673,15 @@ Interview Answer:
 
 This is why state locking exists. Production environments should always use remote state with locking enabled.
 
+## 16. Honest Interview Positioning
+
+For Your Profile
+
+Interview Answer:
+
+My production experience is primarily OCI-focused. For Terraform, I have completed hands-on labs and personal projects covering providers, modules, state management, remote backends, variables, outputs, and infrastructure provisioning workflows. While I have not yet managed Terraform in a production environment, I understand its architecture and operational practices.
+```
+
 ---
 
 ## Lost Generated Password
@@ -711,21 +692,8 @@ Terraform generated an RDS password and you forgot it.
 
 Interview Answer:
 
-Terraform stores generated values in the state file. If state access exists, the password may still be retrievable. This is one reason state files must be secured because they can contain sensitive information.
 
----
-
-# Honest Interview Positioning
-
-For Your Profile
-
-Interview Answer:
-
-My production experience is primarily OCI-focused. For Terraform, I have completed hands-on labs and personal projects covering providers, modules, state management, remote backends, variables, outputs, and infrastructure provisioning workflows. While I have not yet managed Terraform in a production environment, I understand its architecture and operational practices.
-
----
-
-# Most Asked Interview Questions
+## 17. Most Asked Interview Questions
 
 1. What is Terraform?
 2. Why Terraform?
@@ -747,10 +715,12 @@ My production experience is primarily OCI-focused. For Terraform, I have complet
 18. Terraform in CI/CD?
 19. How do you manage environments?
 20. How do you troubleshoot Terraform failures?
+```
+Terraform stores generated values in the state file. If state access exists, the password may still be retrievable. This is one reason state files must be secured because they can contain sensitive information.
 
 ---
 
-# Terraform Topics To Focus On
+## Terraform Topics To Focus On
 
 ``` 
 Terraform Workflow
@@ -765,12 +735,6 @@ Resources
 Count
 For_Each
 CI/CD Integration
-Environment Management
-```
-
-These topics alone cover nearly 80% of Terraform interview discussions for DevOps Engineer and Platform Engineer roles.
-
----
 
 ## 5-Minute Quick Revision Table
 
@@ -793,3 +757,9 @@ These topics alone cover nearly 80% of Terraform interview discussions for DevOp
 | Providers | AWS, Azure, OCI, Kubernetes, etc. |
 | Plan | Always review before apply |
 | CI/CD | fmt → validate → plan → approval → apply |
+```
+Environment Management
+```
+
+These topics alone cover nearly 80% of Terraform interview discussions for DevOps Engineer and Platform Engineer roles.
+```

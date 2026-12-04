@@ -1029,7 +1029,6 @@ CNI plugins provide pod networking. Common options:
 
 ## 12. Curated Interview Q&A
 
-### Q1. Explain Kubernetes Architecture.
 
 **Answer:** Kubernetes follows a Control Plane + Worker Node model. The Control Plane runs kube-apiserver (entry point), kube-scheduler (pod placement), kube-controller-manager (state reconciliation), and etcd (distributed state store). Worker nodes run kubelet (node agent), kube-proxy (networking), and a container runtime. All cluster state lives in etcd — back it up regularly.
 
@@ -1037,19 +1036,15 @@ CNI plugins provide pod networking. Common options:
 
 **Answer:** ReplicaSet only maintains a replica count. Deployment manages ReplicaSets and adds rolling updates, rollbacks, revision history, and scaling. In production, always use Deployments — never bare ReplicaSets or Pods.
 
-### Q3. Why do we need Services?
 
 **Answer:** Pods are ephemeral — IPs change on recreation. Services provide a stable virtual IP (ClusterIP) and DNS name, load-balancing traffic across healthy pods via label selectors.
 
-### Q4. ClusterIP vs NodePort vs LoadBalancer?
 
 **Answer:** ClusterIP = internal only (default). NodePort = exposes on a static port on every node (testing). LoadBalancer = provisions a cloud load balancer (production internet-facing).
 
-### Q5. What is Ingress?
 
 **Answer:** Ingress is an API object that manages external HTTP/HTTPS access to services. An Ingress Controller (NGINX, ALB, Traefik) implements the routing. Enables host/path-based routing, SSL termination, and reduces cost vs multiple LoadBalancers.
 
-### Q6. ConfigMap vs Secret?
 
 **Answer:** ConfigMaps store non-sensitive config (URLs, flags). Secrets store sensitive data (passwords, API keys, certs). Secrets are base64-encoded (obfuscation, not encryption) — enable encryption at rest for etcd.
 
@@ -1069,11 +1064,9 @@ CNI plugins provide pod networking. Common options:
 
 **Answer:** Check `kubectl logs <pod>` and `--previous` for crash reason. `kubectl describe pod` for events (config errors, missing secrets, OOM). Verify env vars, image entrypoint, and resource limits. For Distroless images, use `kubectl debug`.
 
-### Q11. What are NetworkPolicies?
 
 **Answer:** NetworkPolicies are Layer 3/4 firewall rules for pods. Default allow-all; apply default-deny then explicitly allow required ingress/egress. Example: CoreDNS allows UDP/TCP port 53 from all namespaces.
 
-### Q12. What is etcd and why does it matter?
 
 **Answer:** etcd is the distributed key-value store — the single source of truth for all cluster state. Loss of etcd without backup means cluster unrecoverable. Run 3/5-node quorum, enable encryption at rest, schedule regular snapshots.
 
@@ -1134,3 +1127,39 @@ At Oracle, we managed Kubernetes clusters running mission-critical microservices
 | kubectl debug | Ephemeral container for Distroless debugging |
 | Exit 137 | OOMKill; set requests==limits |
 | Exit 143 | SIGTERM graceful shutdown |
+
+| Docker Init | Initialize Docker working directory |
+| docker build | Build Docker image from Dockerfile |
+| docker run | Run Docker container |
+| docker volume create | Create named volume |
+| docker network create | Create custom network |
+| docker-compose up | Start multi-container application |
+
+| Docker | Containerization Platform |
+| docker init | Initialize Docker working directory |
+| docker build | Build Docker image from Dockerfile |
+| docker run | Run Docker container |
+| docker volume | Manage persistent storage |
+| docker network | Configure container networking |
+| docker-compose | Multi-container application |
+
+| Topic | Key Point |
+| ----- | --------- |
+| Docker | Containerization Platform |
+| Dockerfile | Read-only Blueprint |
+| Container | Running Instance of Image |
+| Layer | Read-only Filesystem Layer |
+| Writable Layer | Stores Runtime Changes |
+| Copy-on-Write | Copies Files Only When Modified |
+| OverlayFS | Merges Layers into One View |
+| Bridge | Default Network |
+| Volume | Persistent Storage |
+| Compose | Multi-container |
+| Multi-stage | Smaller Images |
+| Docker Init | Initialize Docker environment |
+| Docker Build | Build Docker image |
+| Docker Run | Run Docker container |
+| Docker Volume | Persistent Storage |
+| Docker Network | Container networking |
+| Docker Compose | Multi-container |
+

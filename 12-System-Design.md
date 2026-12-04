@@ -1,5 +1,3 @@
-# 12-System-Design.md
-
 # DevOps & Cloud System Design Interview Handbook
 
 ---
@@ -23,7 +21,7 @@ Disaster Recovery
 
 ---
 
-# Design Approach
+## Design Approach
 
 Whenever asked to design a system, follow this framework:
 
@@ -34,20 +32,8 @@ Traffic Estimate
  ↓
 Architecture
  ↓
-Networking
- ↓
-Security
- ↓
-Deployment Strategy
- ↓
-Monitoring
- ↓
-Disaster Recovery
-```
 
----
-
-# Design a Highly Available Web Application
+## Design a Highly Available Web Application
 
 Question:
 
@@ -73,13 +59,7 @@ Database
 
 ---
 
-Interview Answer:
-
-Traffic first enters through DNS, reaches a load balancer, and is distributed across multiple application instances running in multiple Availability Zones. Databases run with replication enabled, while monitoring and alerting ensure operational visibility.
-
----
-
-# Single Point of Failure
+## Single Point of Failure
 
 Question:
 
@@ -94,13 +74,8 @@ Examples:
 ```text id="zhpw6e"
 Single Server
 Single Database
-Single Load Balancer
-Single Availability Zone
-```
 
----
-
-# High Availability
+## High Availability
 
 Interview Answer:
 
@@ -116,11 +91,7 @@ AZ-2
  └─ Application
 ```
 
-If AZ-1 fails, traffic continues through AZ-2.
-
----
-
-# Scalability
+## Scalability
 
 Vertical Scaling:
 
@@ -135,16 +106,8 @@ Horizontal Scaling:
 ```text id="8ih4gh"
 1 Server
  ↓
-10 Servers
-```
 
-Interview Answer:
-
-Modern cloud-native systems prefer horizontal scaling because it improves both scalability and fault tolerance.
-
----
-
-# Design a Kubernetes Platform
+## Design a Kubernetes Platform
 
 Question:
 
@@ -166,15 +129,7 @@ Deployments
 Pods
 ```
 
----
-
-Interview Answer:
-
-Ingress handles external traffic while Services provide internal routing. Deployments manage application lifecycles and Pods run workloads. Monitoring, logging, and security controls are integrated throughout the platform.
-
----
-
-# Design a Microservices Platform
+## Design a Microservices Platform
 
 Architecture:
 
@@ -196,9 +151,7 @@ Interview Answer:
 
 Each microservice owns its business domain and can be deployed independently. Communication occurs through APIs or messaging systems.
 
----
-
-# API Gateway
+## API Gateway
 
 Purpose:
 
@@ -216,13 +169,7 @@ Security
 
 ---
 
-Interview Answer:
-
-API Gateways simplify traffic management and provide centralized policy enforcement.
-
----
-
-# Design a DevOps CI/CD Platform
+## Design a DevOps CI/CD Platform
 
 Architecture:
 
@@ -244,15 +191,7 @@ Registry
 Kubernetes
 ```
 
----
-
-Interview Answer:
-
-A mature CI/CD platform automates validation, security scanning, artifact creation, image generation, deployment, rollback, and promotion across environments.
-
----
-
-# Design a DevSecOps Platform
+## Design a DevSecOps Platform
 
 Architecture:
 
@@ -274,13 +213,7 @@ Deployment
 
 ---
 
-Interview Answer:
-
-Security controls are embedded into every stage of the delivery pipeline and act as quality gates before deployment.
-
----
-
-# Design a Monitoring Platform
+## Design a Monitoring Platform
 
 Architecture:
 
@@ -302,9 +235,7 @@ Interview Answer:
 
 Metrics, logs, and traces are collected centrally to provide operational visibility and proactive alerting.
 
----
-
-# Design Centralized Logging
+## Design Centralized Logging
 
 Architecture:
 
@@ -326,7 +257,7 @@ Centralized logging enables faster troubleshooting and correlation of events acr
 
 ---
 
-# Design a Container Platform
+## Design a Container Platform
 
 Architecture:
 
@@ -348,7 +279,7 @@ Containers standardize application packaging while Kubernetes provides orchestra
 
 ---
 
-# Design Multi-Environment Deployment
+## Design Multi-Environment Deployment
 
 Architecture:
 
@@ -370,7 +301,7 @@ Each environment validates additional requirements before promotion to the next 
 
 ---
 
-# Design Blue-Green Deployment
+## Design Blue-Green Deployment
 
 Architecture:
 
@@ -392,13 +323,7 @@ Blue → Green
 
 ---
 
-Interview Answer:
-
-Blue-Green deployments reduce deployment risk and allow immediate rollback if issues occur.
-
----
-
-# Design Canary Deployment
+## Design Canary Deployment
 
 Architecture:
 
@@ -415,7 +340,12 @@ Canary deployments validate new releases with a subset of users before full roll
 
 ---
 
-# Design Secure Infrastructure
+Interview Answer:
+
+Blue-Green deployments reduce deployment risk and allow immediate rollback if issues occur.
+
+
+## Design Secure Infrastructure
 
 Security Layers:
 
@@ -435,8 +365,9 @@ Interview Answer:
 Security must be implemented across identity, networking, infrastructure, applications, and operational processes.
 
 ---
+---
 
-# Design Secrets Management
+## Design Secrets Management
 
 Architecture:
 
@@ -456,7 +387,9 @@ Applications should retrieve secrets dynamically instead of storing credentials 
 
 ---
 
-# Design Disaster Recovery
+---
+
+## Design Disaster Recovery
 
 Components:
 
@@ -476,7 +409,9 @@ A disaster recovery strategy ensures applications can be restored quickly after 
 
 ---
 
-# RPO and RTO
+Interview Answer:
+
+## RPO and RTO
 
 RPO:
 
@@ -498,13 +433,7 @@ Maximum acceptable downtime.
 
 ---
 
-Interview Answer:
-
-RPO focuses on data loss while RTO focuses on service restoration time.
-
----
-
-# Design Database Layer
+## Design Database Layer
 
 Architecture:
 
@@ -522,7 +451,11 @@ Read replicas improve scalability while primary databases handle write operation
 
 ---
 
-# Design Caching Layer
+Interview Answer:
+
+RPO focuses on data loss while RTO focuses on service restoration time.
+
+## Design Caching Layer
 
 Architecture:
 
@@ -542,7 +475,11 @@ Caching reduces database load and improves response times for frequently accesse
 
 ---
 
-# Design Messaging Platform
+---
+
+Security controls are embedded into every stage of the delivery pipeline and act as quality gates before deployment.
+
+## Design Messaging Platform
 
 Architecture:
 
@@ -566,11 +503,7 @@ SQS
 
 Interview Answer:
 
-Message queues decouple services and improve resilience during traffic spikes.
-
----
-
-# Design Auto Scaling
+## Design Auto Scaling
 
 Architecture:
 
@@ -592,7 +525,9 @@ Auto Scaling adjusts infrastructure dynamically based on resource consumption or
 
 ---
 
-# Design Multi-AZ Architecture
+Message queues decouple services and improve resilience during traffic spikes.
+
+## Design Multi-AZ Architecture
 
 Architecture:
 
@@ -612,7 +547,11 @@ Multi-AZ deployments improve availability by distributing workloads across isola
 
 ---
 
-# Design Cost-Optimized Architecture
+---
+
+---
+
+## Design Cost-Optimized Architecture
 
 Approaches:
 
@@ -632,7 +571,11 @@ Cost optimization should be considered alongside performance and availability re
 
 ---
 
-# Common Interview Scenarios
+---
+
+Interview Answer:
+
+## Common Interview Scenarios
 
 ---
 
@@ -655,6 +598,18 @@ Global Availability
 Focus Areas:
 
 ```text id="7zsl5s"
+
+## Cloud-Native AI Platform Design Discussion
+
+Question:
+
+Design a secure AI platform.
+
+Interview Answer:
+
+I would use Kubernetes for workload orchestration, GitLab CI/CD for deployment automation, integrated DevSecOps controls for security validation, centralized monitoring through Prometheus and Grafana, secret management through Vault, and highly available databases with automated backups and disaster recovery procedures.
+
+---
 Location Tracking
 Real-Time Communication
 Scalability
@@ -667,30 +622,8 @@ Messaging
 
 Focus Areas:
 
-```text id="4v7u2g"
-Users
-Catalog
-Orders
-Payments
-Inventory
-Notifications
-```
 
----
-
-# Cloud-Native AI Platform Design Discussion
-
-Question:
-
-Design a secure AI platform.
-
-Interview Answer:
-
-I would use Kubernetes for workload orchestration, GitLab CI/CD for deployment automation, integrated DevSecOps controls for security validation, centralized monitoring through Prometheus and Grafana, secret management through Vault, and highly available databases with automated backups and disaster recovery procedures.
-
----
-
-# Most Asked System Design Questions
+## Most Asked System Design Questions
 
 1. Design a highly available application.
 2. Design Kubernetes architecture.
@@ -712,3 +645,124 @@ I would use Kubernetes for workload orchestration, GitLab CI/CD for deployment a
 18. Design deployment strategy.
 19. Design rollback mechanism.
 20. Design production-grade DevOps platform.
+
+---
+```text id="4v7u2g"
+Users
+Catalog
+
+## 5-Minute Quick Revision Table
+
+| Topic | Key Concept |
+| ----- | ----------- |
+| HA | AZ distribution, load balancer |
+| Scalability | Vertical vs Horizontal |
+| HA Design | AZ-1, AZ-2, AZ-3 |
+| K8s Architecture | Ingress → Services → Deployments → Pods |
+| Microservices | API Gateway, independent deployment |
+| API Gateway | Auth, Routing, Rate Limiting, Logging, Security |
+| CI/CD | Build, Test, Scan, Deploy, Rollback |
+| DevSecOps | Shift-left security, SAST/DAST, Secret Detection |
+| Monitoring | Prometheus, Grafana, AlertManager |
+| Centralized Logging | FluentBit → Elasticsearch → Kibana |
+| Container Platform | Docker → Image Registry → K8s |
+| Multi-Env | Dev → QA → Staging → Production |
+| Blue-Green | Two environments, instant switch |
+| Canary | Small % of users first |
+| Secure Infra | IAM, Network Security, Secrets, Encryption, Monitoring, Auditing |
+| Secrets Mgmt | Vault, dynamic retrieval |
+| Disaster Recovery | Backup, Replication, Recovery, Failover, Testing |
+| RPO/RTO | Data loss vs Service restoration |
+| DB Layer | Primary + Read Replicas |
+| Caching | Redis in front of Database |
+| Messaging | Kafka, RabbitMQ, SQS |
+| Auto Scaling | Dynamic based on metrics |
+| Multi-AZ | Isolated failure domains |
+| Cost Optimized | Spot Instances, Right-sizing |
+| Design Netflix | CDN, Streaming, Caching, Microservices |
+| Design Uber | Location Tracking, Real-Time, Scalability |
+| Design E-Commerce | Users, Catalog, Orders, Payments, Inventory |
+| AI Platform | K8s, CI/CD, DevSecOps, Monitoring, Vault, HA Databases |
+| Most Asked Questions | 20 system design topics |
+
+---
+Orders
+Payments
+Inventory
+Notifications
+```
+
+---
+
+A mature CI/CD platform automates validation, security scanning, artifact creation, image generation, deployment, rollback, and promotion across environments.
+
+---
+
+Interview Answer:
+
+API Gateways simplify traffic management and provide centralized policy enforcement.
+
+---
+
+---
+
+---
+
+Interview Answer:
+
+Ingress handles external traffic while Services provide internal routing. Deployments manage application lifecycles and Pods run workloads. Monitoring, logging, and security controls are integrated throughout the platform.
+
+---
+10 Servers
+```
+
+Interview Answer:
+
+Modern cloud-native systems prefer horizontal scaling because it improves both scalability and fault tolerance.
+
+---
+
+If AZ-1 fails, traffic continues through AZ-2.
+
+---
+Single Load Balancer
+Single Availability Zone
+```
+
+Interview Answer:
+
+Traffic first enters through DNS, reaches a load balancer, and is distributed across multiple application instances running in multiple Availability Zones. Databases run with replication enabled, while monitoring and alerting ensure operational visibility.
+
+---
+Networking
+ ↓
+Security
+ ↓
+Deployment Strategy
+ ↓
+Monitoring
+ ↓
+Disaster Recovery
+```
+
+# Design Approach
+
+Whenever asked to design a system, follow this framework:
+
+```text id="n4v6bp"
+Requirements
+ ↓
+Traffic Estimate
+ ↓
+Architecture
+ ↓
+Networking
+ ↓
+Security
+ ↓
+Deployment Strategy
+ ↓
+Monitoring
+ ↓
+Disaster Recovery
+```

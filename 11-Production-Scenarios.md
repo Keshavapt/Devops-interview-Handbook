@@ -1,5 +1,3 @@
-# 11-Production-Scenarios.md
-
 # Production Troubleshooting & Incident Response Handbook
 
 ---
@@ -23,17 +21,7 @@ Application is down.
 What will you do?
 ```
 
-The goal is to demonstrate:
-
-- Troubleshooting mindset
-- Structured investigation
-- Production experience
-- RCA methodology
-- Communication skills
-
----
-
-# Golden Rule
+## Golden Rule
 
 Never jump directly to conclusions.
 
@@ -44,20 +32,8 @@ Detect
  ↓
 Assess Impact
  ↓
-Collect Evidence
- ↓
-Isolate Problem
- ↓
-Fix
- ↓
-Validate
- ↓
-RCA
-```
 
----
-
-# Universal Troubleshooting Framework
+## Universal Troubleshooting Framework
 
 Whenever any production issue occurs:
 
@@ -74,6 +50,8 @@ Whenever any production issue occurs:
 Interview Answer:
 
 I first determine impact and severity, then correlate metrics, logs, recent deployments, infrastructure health, and dependency status before applying a fix.
+```
+Collect Evidence
 
 ---
 
@@ -105,41 +83,7 @@ DNS
 
 ---
 
-Steps
-
-Check application endpoint:
-
-```bash id="f6u7v8"
-curl application-url
-```
-
-Check pods:
-
-```bash id="g7u8v9"
-kubectl get pods
-```
-
-Check logs:
-
-```bash id="h8u9v0"
-kubectl logs pod-name
-```
-
-Check ingress:
-
-```bash id="i9u0v1"
-kubectl get ingress
-```
-
----
-
-Interview Answer:
-
-I would verify whether the application itself is unavailable or if traffic routing components such as Ingress, Services, DNS, or Load Balancers are causing the outage.
-
----
-
-# Scenario 2
+## Scenario 2
 
 # Pod CrashLoopBackOff
 
@@ -169,15 +113,7 @@ Database Connectivity
 Memory Limits
 ```
 
----
-
-Interview Answer:
-
-CrashLoopBackOff typically indicates the container starts successfully but crashes shortly afterward due to application failures, configuration issues, dependency failures, or insufficient resources.
-
----
-
-# Scenario 3
+## Scenario 3
 
 # Pod Pending
 
@@ -207,11 +143,7 @@ Node Selector Mismatch
 
 Interview Answer:
 
-Pending status usually indicates scheduling problems where Kubernetes cannot find a suitable node that satisfies resource or placement requirements.
-
----
-
-# Scenario 4
+## Scenario 4
 
 # High CPU Usage
 
@@ -240,29 +172,8 @@ Cloud:
 ```text id="q7u8v9"
 CloudWatch
 Grafana
-Prometheus
-```
 
----
-
-Check:
-
-```text id="r8u9v0"
-Traffic Spike
-Infinite Loops
-Recent Deployment
-Background Jobs
-```
-
----
-
-Interview Answer:
-
-I would compare current traffic patterns with historical baselines and identify which process or container is consuming CPU resources before determining remediation.
-
----
-
-# Scenario 5
+## Scenario 5
 
 # High Memory Usage
 
@@ -291,17 +202,8 @@ Memory Leak
 Large Cache
 Unreleased Objects
 Application Bug
-```
 
----
-
-Interview Answer:
-
-Gradually increasing memory usage often indicates memory leaks, while sudden spikes may indicate traffic surges or inefficient processing.
-
----
-
-# Scenario 6
+## Scenario 6
 
 # Disk Full
 
@@ -330,17 +232,8 @@ Logs
 Backups
 Docker Images
 Temp Files
-```
 
----
-
-Interview Answer:
-
-The first priority is identifying the largest consumers of storage, then determining whether cleanup, log rotation, or storage expansion is required.
-
----
-
-# Scenario 7
+## Scenario 7
 
 # Application Slow
 
@@ -369,20 +262,8 @@ Check:
 ```text id="z6u7v8"
 CPU
 Memory
-Latency
-Database Queries
-Dependencies
-```
 
----
-
-Interview Answer:
-
-Application slowness often originates from database bottlenecks, external service dependencies, inefficient queries, or infrastructure saturation.
-
----
-
-# Scenario 8
+## Scenario 8
 
 # Database Slow
 
@@ -408,10 +289,11 @@ Slow Queries
 Interview Answer:
 
 I would identify whether the bottleneck is resource related or query related before deciding between optimization and scaling.
+```
+Latency
+Database Queries
 
----
-
-# Scenario 9
+## Scenario 9
 
 # Deployment Failed
 
@@ -440,18 +322,8 @@ Pipeline Logs
 Deployment Events
 Image Availability
 Secrets
-ConfigMaps
-```
 
----
-
-Interview Answer:
-
-I first determine whether the issue originated during build, image creation, deployment, or application startup.
-
----
-
-# Scenario 10
+## Scenario 10
 
 # Recent Release Broke Production
 
@@ -476,10 +348,12 @@ Rollback Decision
 Interview Answer:
 
 If customer impact is significant, I prioritize rollback to restore service quickly and then perform detailed investigation separately.
+```
+ConfigMaps
+```
 
----
 
-# Scenario 11
+## Scenario 11
 
 # Ingress Not Routing Traffic
 
@@ -508,11 +382,8 @@ Endpoints
 
 Interview Answer:
 
-Ingress issues are often caused by incorrect routing rules, unhealthy backend services, or certificate misconfigurations.
 
----
-
-# Scenario 12
+## Scenario 12
 
 # DNS Issue
 
@@ -537,10 +408,12 @@ dig domain
 Interview Answer:
 
 This usually indicates DNS misconfiguration, propagation issues, or incorrect load balancer mappings.
-
+```
+Ingress issues are often caused by incorrect routing rules, unhealthy backend services, or certificate misconfigurations.
+```
 ---
 
-# Scenario 13
+## Scenario 13
 
 # AWS EC2 Unreachable
 
@@ -558,10 +431,19 @@ OS Status
 Interview Answer:
 
 I would first determine whether the issue is network-related or operating-system-related before deeper investigation.
+```
+
+Interview Answer:
+
+I first determine whether the issue originated during build, image creation, deployment, or application startup.
+```
+Dependencies
+```
 
 ---
 
-# Scenario 14
+
+## Scenario 14
 
 # S3 Access Denied
 
@@ -578,10 +460,20 @@ Role Permissions
 Interview Answer:
 
 Most S3 access issues originate from permission conflicts between IAM policies and bucket policies.
+```
+Interview Answer:
+
+Application slowness often originates from database bottlenecks, external service dependencies, inefficient queries, or infrastructure saturation.
+```
+```
 
 ---
 
-# Scenario 15
+Interview Answer:
+
+The first priority is identifying the largest consumers of storage, then determining whether cleanup, log rotation, or storage expansion is required.
+
+## Scenario 15
 
 # Container Image Pull Failure
 
@@ -600,17 +492,8 @@ Registry Access
 Image Name
 Credentials
 Network
-```
 
----
-
-Interview Answer:
-
-Image pull failures usually occur because the image does not exist, credentials are invalid, or network connectivity is unavailable.
-
----
-
-# Scenario 16
+## Scenario 16
 
 # Monitoring Alert Triggered
 
@@ -640,9 +523,7 @@ Interview Answer:
 
 I never assume the alert itself is the problem. I first verify whether the alert reflects a genuine production issue.
 
----
-
-# Scenario 17
+## Scenario 17
 
 # Secret Accidentally Committed
 
@@ -666,10 +547,13 @@ Remove Secret
 Interview Answer:
 
 Credential rotation should happen immediately because removing the key from Git history alone does not eliminate exposure risk.
+```
+```
+```
 
 ---
 
-# Scenario 18
+## Scenario 18
 
 # Kubernetes Node Not Ready
 
@@ -698,11 +582,8 @@ Resources
 
 Interview Answer:
 
-Node readiness issues usually originate from kubelet failures, resource exhaustion, networking issues, or underlying infrastructure problems.
 
----
-
-# Incident Severity
+## Incident Severity
 
 Typical Classification
 
@@ -730,10 +611,9 @@ P4
 ```text id="v8u9v0"
 Minor Issue
 ```
+Node readiness issues usually originate from kubelet failures, resource exhaustion, networking issues, or underlying infrastructure problems.
 
----
-
-# Root Cause Analysis
+## Root Cause Analysis
 
 Every incident should answer:
 
@@ -744,10 +624,36 @@ Impact?
 Fix?
 Prevention?
 ```
+```
+```
+
+Interview Answer:
+
+Image pull failures usually occur because the image does not exist, credentials are invalid, or network connectivity is unavailable.
+```
+```
+```
 
 ---
 
-# Strong RCA Example
+Interview Answer:
+
+Gradually increasing memory consumption often indicates memory leaks, while sudden spikes may indicate traffic surges or inefficient processing.
+```
+Prometheus
+```
+
+---
+
+Check:
+
+```text id="r8u9v0"
+Traffic Spike
+Infinite Loops
+Recent Deployment
+Background Jobs
+
+## Strong RCA Example
 
 Question:
 
@@ -758,10 +664,76 @@ Interview Answer:
 A production onboarding process started failing for specific customer records. Investigation showed records containing special characters were causing ingestion failures. We reviewed logs, identified the parsing issue, implemented a fix, validated onboarding success, and introduced additional input validation to prevent recurrence.
 
 This is directly aligned with your Oracle experience and is a strong STAR-format answer.
+```
+```
 
 ---
 
-# Top Production Interview Questions
+Interview Answer:
+
+I would compare current traffic patterns with historical baselines and identify which process or container is consuming CPU resources before determining remediation.
+```
+
+Pending status usually indicates scheduling problems where Kubernetes cannot find a suitable node that satisfies resource or placement requirements.
+```
+
+---
+
+Interview Answer:
+
+CrashLoopBackOff typically indicates the container starts successfully but crashes shortly afterward due to application failures, configuration issues, dependency failures, or insufficient resources.
+```
+
+Steps
+
+Check application endpoint:
+
+```bash id="f6u7v8"
+curl application-url
+```
+
+
+## Final Interview Rule
+
+Never answer:
+
+```text id="x0u1v2"
+I would restart everything.
+```
+
+Always answer:
+
+```text id="y1u2v3"
+I would first gather evidence through metrics, logs, events, infrastructure health checks, and recent change history before taking corrective action.
+```
+
+That answer immediately differentiates a production engineer from someone who has only worked in labs.
+```
+Check pods:
+
+```bash id="g7u8v9"
+kubectl get pods
+```
+
+Check logs:
+
+```bash id="h8u9v0"
+kubectl logs pod-name
+```
+
+Check ingress:
+
+```bash id="i9u0v1"
+kubectl get ingress
+```
+
+---
+
+Interview Answer:
+
+I would verify whether the application itself is unavailable or if traffic routing components such as Ingress, Services, DNS, or Load Balancers are causing the outage.
+
+## Top Production Interview Questions
 
 1. Application down. What will you do?
 2. High CPU troubleshooting.
@@ -783,21 +755,24 @@ This is directly aligned with your Oracle experience and is a strong STAR-format
 18. Node NotReady.
 19. RCA process.
 20. Tell me about a production incident.
-
----
-
-# Final Interview Rule
-
-Never answer:
-
-```text id="x0u1v2"
-I would restart everything.
+```
+```
+ ↓
+Isolate Problem
+ ↓
+Fix
+ ↓
+Validate
+ ↓
+RCA
+```
 ```
 
-Always answer:
+The goal is to demonstrate:
 
-```text id="y1u2v3"
-I would first gather evidence through metrics, logs, events, infrastructure health checks, and recent change history before taking corrective action.
+- Troubleshooting mindset
+- Structured investigation
+- Production experience
+- RCA methodology
+- Communication skills
 ```
-
-That answer immediately differentiates a production engineer from someone who has only worked in labs.

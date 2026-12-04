@@ -16,7 +16,8 @@ Traditional development performs security checks near the end of the release cyc
 
 ---
 
-# Why DevSecOps?
+
+## Why DevSecOps?
 
 Traditional Flow:
 
@@ -36,28 +37,7 @@ Security issues are discovered too late.
 
 ---
 
-DevSecOps Flow:
-
-```text id="2f5z4w"
-Development
-      ↓
-Security Validation
-      ↓
-Testing
-      ↓
-Deployment
-```
-
-Benefits:
-
-- Faster remediation
-- Lower risk
-- Continuous compliance
-- Reduced production vulnerabilities
-
----
-
-# Shift Left Security
+## Shift Left Security
 
 Interview Answer:
 
@@ -78,18 +58,8 @@ Security Team Finds Key
 With DevSecOps:
 
 ```text id="42fr5q"
-Git Push
-      ↓
-Secret Detection
-      ↓
-Pipeline Failure
-```
 
-Issue resolved before deployment.
-
----
-
-# Security in CI/CD Pipeline
+## Security in CI/CD Pipeline
 
 Typical Flow:
 
@@ -111,13 +81,7 @@ DAST
 Deploy
 ```
 
-Interview Answer:
-
-Security checks are implemented as automated pipeline gates. If critical vulnerabilities are detected, the deployment process stops until remediation is completed.
-
----
-
-# Security Layers
+## Security Layers
 
 Security is usually implemented at multiple levels:
 
@@ -128,16 +92,10 @@ Container Image
 Secrets
 Infrastructure
 Runtime
-Network
-Kubernetes
-Cloud
-```
 
----
+## SAST
 
-# SAST
-
-## Static Application Security Testing
+### Static Application Security Testing
 
 SAST analyzes source code without running the application.
 
@@ -151,11 +109,9 @@ Interview Answer:
 
 SAST identifies coding vulnerabilities such as SQL Injection, Cross-Site Scripting, hardcoded secrets, insecure API usage, and unsafe coding patterns directly from source code.
 
----
+## Fortify
 
-# Fortify
-
-## What is Fortify?
+### What is Fortify?
 
 Fortify is a SAST tool used for source code security analysis.
 
@@ -168,13 +124,10 @@ Common Findings:
 - SQL Injection
 - Cross-Site Scripting
 - Command Injection
-- Weak Cryptography
 
----
+## DAST
 
-# DAST
-
-## Dynamic Application Security Testing
+### Dynamic Application Security Testing
 
 DAST scans a running application.
 
@@ -187,11 +140,10 @@ Interview Answer:
 
 DAST evaluates application behavior after deployment by testing live endpoints and identifying runtime vulnerabilities.
 
----
 
-# OWASP ZAP
+## OWASP ZAP
 
-## What is OWASP ZAP?
+### What is OWASP ZAP?
 
 OWASP ZAP is an open-source DAST tool.
 
@@ -204,11 +156,8 @@ Finds:
 - XSS
 - SQL Injection
 - Authentication Issues
-- Session Management Problems
 
----
-
-# SAST vs DAST
+## SAST vs DAST
 
 | SAST                 | DAST                         |
 | -------------------- | ---------------------------- |
@@ -222,10 +171,11 @@ Interview Answer:
 SAST identifies vulnerabilities directly in source code while DAST identifies vulnerabilities in a running application. Both are required for complete security coverage.
 
 ---
+- Session Management Problems
 
-# SCA
+## SCA
 
-## Software Composition Analysis
+### Software Composition Analysis
 
 Purpose:
 
@@ -234,14 +184,10 @@ Analyze third-party libraries.
 Examples:
 
 - Black Duck
-- Snyk
-- Mend
 
----
+## Black Duck
 
-# Black Duck
-
-## What is Black Duck?
+### What is Black Duck?
 
 Black Duck is a Software Composition Analysis tool.
 
@@ -260,14 +206,8 @@ log4j
 Black Duck identifies:
 
 ```text id="efl2r2"
-Known CVEs
-```
 
-and blocks promotion.
-
----
-
-# Secret Detection
+## Secret Detection
 
 Purpose:
 
@@ -287,10 +227,11 @@ Interview Answer:
 Secret Detection scans source code repositories and pipeline changes for credentials that should never be committed to version control.
 
 ---
+Known CVEs
 
-# ClamAV
+## ClamAV
 
-## What is ClamAV?
+### What is ClamAV?
 
 ClamAV is an antivirus scanning engine.
 
@@ -299,8 +240,18 @@ Interview Answer:
 ClamAV scans uploaded files, artifacts, and packages to detect malware before deployment.
 
 ---
+```
 
-# Container Security
+and blocks promotion.
+```
+- Snyk
+- Mend
+```
+
+---
+
+
+## Container Security
 
 Security should begin before the image is deployed.
 
@@ -315,29 +266,14 @@ Registry
       ↓
 Deployment
 ```
+---
+---
+- Weak Cryptography
 
 ---
 
-# Container Image Scanning
 
-Purpose:
-
-Identify vulnerabilities inside Docker images.
-
-Tools:
-
-- Trivy
-- Clair
-- Snyk
-- Docker Scout
-
-Interview Answer:
-
-Image scanning evaluates operating system packages and application dependencies for known vulnerabilities before deployment.
-
----
-
-# Common Image Vulnerabilities
+## Common Image Vulnerabilities
 
 Examples:
 
@@ -347,10 +283,17 @@ Known CVEs
 Weak Libraries
 Unpatched OS Components
 ```
-
 ---
+Network
+Kubernetes
+Cloud
+```
 
-# Secure Docker Images
+Interview Answer:
+
+Security checks are implemented as automated pipeline gates. If critical vulnerabilities are detected, the deployment process stops until remediation is completed.
+
+## Secure Docker Images
 
 Interview Answer:
 
@@ -369,8 +312,14 @@ FROM alpine
 ```
 
 ---
+Git Push
+      ↓
+Secret Detection
+      ↓
+Pipeline Failure
+```
 
-# Kubernetes Security
+## Kubernetes Security
 
 Security Areas:
 
@@ -383,9 +332,16 @@ Namespaces
 Admission Controllers
 ```
 
----
+Issue resolved before deployment.
+```
 
-# RBAC
+DevSecOps Flow:
+
+```text id="2f5z4w"
+Development
+      ↓
+
+## RBAC
 
 Role-Based Access Control restricts permissions within Kubernetes.
 
@@ -398,10 +354,16 @@ Principle:
 ```text id="3vnh0k"
 Least Privilege Access
 ```
+Security Validation
+      ↓
+Testing
+      ↓
+Deployment
+```
 
----
+Benefits:
 
-# Network Policies
+## Network Policies
 
 Purpose:
 
@@ -413,7 +375,13 @@ Network Policies create micro-segmentation inside Kubernetes clusters by explici
 
 ---
 
-# Kubernetes Secrets
+- Faster remediation
+- Lower risk
+- Continuous compliance
+- Reduced production vulnerabilities
+```
+
+## Kubernetes Secrets
 
 Purpose:
 
@@ -434,7 +402,7 @@ Sensitive configuration should never be stored directly in deployment manifests 
 
 ---
 
-# Vaults and Secret Managers
+## Vaults and Secret Managers
 
 Common Solutions:
 
@@ -446,20 +414,18 @@ Common Solutions:
 Interview Answer:
 
 Vault solutions provide centralized secret storage, encryption, rotation, auditing, and access control.
+```
 
----
-
-# OCI Vault Example
+### OCI Vault Example
 
 Based on your Oracle experience.
 
 Interview Answer:
 
 OCI Vault was used to securely store sensitive credentials and make them available to applications without exposing secrets in source code or deployment manifests.
+```
 
----
-
-# Infrastructure Security
+## Infrastructure Security
 
 Infrastructure should also be scanned.
 
@@ -480,10 +446,9 @@ Tools:
 Interview Answer:
 
 Infrastructure-as-Code security scanning identifies insecure cloud configurations before infrastructure is provisioned.
+```
 
----
-
-# Cloud Security
+## Cloud Security
 
 Security controls typically include:
 
@@ -495,18 +460,16 @@ Network Segmentation
 Secrets Management
 Monitoring
 ```
+```
 
----
-
-# IAM Security
+## IAM Security
 
 Interview Answer:
 
 IAM should follow least privilege principles, role-based access, MFA enforcement, and temporary credential usage whenever possible.
+```
 
----
-
-# Security Incident Handling
+## Security Incident Handling
 
 Question:
 
@@ -515,18 +478,16 @@ Critical vulnerability found in production.
 Interview Answer:
 
 First determine the severity and exposure level. If exploitation risk exists, immediately contain the issue through access restrictions or rollback actions. Then identify affected systems, apply remediation, validate fixes, and document the root cause through an incident review process.
+```
 
----
-
-# Security in Your Oracle Project
+## Security in Your Oracle Project
 
 Interview Answer:
 
 At Oracle, DevSecOps controls were integrated directly into GitLab pipelines. Security validation included Fortify for SAST scanning, Black Duck for dependency analysis, OWASP ZAP for DAST testing, Secret Detection for credential leakage prevention, and ClamAV for malware scanning. Security gates prevented vulnerable code from progressing through deployment stages.
+```
 
----
-
-# Common Interview Scenarios
+## Common Interview Scenarios
 
 ---
 
@@ -559,34 +520,9 @@ The secret should be revoked immediately, replaced with a new credential, remove
 Interview Answer:
 
 Review the affected packages, upgrade vulnerable dependencies, rebuild the image, and rerun the scan before deployment.
-
----
-
-# DevSecOps Pipeline Example
-
-```text id="4zzmtt"
-Git Push
-      ↓
-Fortify Scan
-      ↓
-Black Duck Scan
-      ↓
-Secret Detection
-      ↓
-Build
-      ↓
-Docker Build
-      ↓
-Image Scan
-      ↓
-OWASP ZAP
-      ↓
-Deploy
 ```
 
----
-
-# Most Asked Interview Questions
+## Most Asked Interview Questions
 
 1. What is DevSecOps?
 2. What is Shift Left Security?
@@ -603,30 +539,9 @@ Deploy
 13. What is RBAC?
 14. What are Network Policies?
 15. How do you manage secrets?
-16. What is Vault?
-17. How do you handle vulnerabilities?
-18. How do you secure CI/CD pipelines?
-19. What security tools have you used?
-20. Explain your DevSecOps implementation.
-
----
-
-# High-Priority Interview Focus Areas
-
-Most likely discussion areas:
-
-```text id="g0p4ls"
-GitLab Security Pipelines
-Fortify
-Black Duck
-OWASP ZAP
-Secret Detection
-Container Security
-Kubernetes Security
-RBAC
-Network Policies
-Secrets Management
-Production Security Incidents
+17. What is Vault?
+19. How do you handle vulnerabilities?
+20. How do you secure CI/CD pipelines?
+21. What security tools have you used?
+22. Explain your DevSecOps implementation.
 ```
-
-Prepare these topics thoroughly because they align directly with your resume and are significantly more likely to be discussed than advanced AWS or Terraform questions.
